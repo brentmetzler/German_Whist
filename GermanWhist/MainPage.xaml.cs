@@ -5,7 +5,6 @@ public partial class MainPage : ContentPage
     private readonly GameEngine _engine = new();
     private readonly MoveAdvisor _advisor = new();
     private GameState _state = new();
-    private Card? _aiDiscardCard;
     private TaskCompletionSource<bool>? _coachCompletion;
     private double _coachX = 24;
     private double _coachY = 24;
@@ -59,13 +58,11 @@ public partial class MainPage : ContentPage
             var aiCard = GameEngine.ChooseAiCard(_state);
             _state.Ai.RemoveAll(c => c.Suit == aiCard.Suit && c.Rank == aiCard.Rank);
             _state.Trick.Add(new TrickCard { Card = aiCard, ByHuman = false });
-            _aiDiscardCard = aiCard;
         }
 
         UpdateUi();
         await CoachHumanMoveAsync(card, adviceBeforeMove);
         GameEngine.ResolveTrick(_state, out _);
-        _aiDiscardCard = null;
         UpdateUi();
 
         if (_state.TricksPlayed >= 26)
@@ -217,8 +214,6 @@ public partial class MainPage : ContentPage
         for (var i = 0; i < _state.Trick.Count; i++)
         {
             var play = _state.Trick[i];
-            if (_aiDiscardCard is not null && !play.ByHuman)
-                continue;
             var card = play.Card;
             var label = new Label
             {
@@ -231,20 +226,8 @@ public partial class MainPage : ContentPage
                 HorizontalTextAlignment = TextAlignment.Center,
                 VerticalTextAlignment = TextAlignment.Center
             };
-            Grid.SetRow(label, i);
             Grid.SetColumn(label, i);
             TrickCards.Add(label);
-        }
-
-        if (_aiDiscardCard is null)
-        {
-            DiscardCard.Text = "";
-            DiscardCard.BackgroundColor = Colors.Transparent;
-        }
-        else
-        {
-            DiscardCard.Text = _aiDiscardCard.ToString();
-            DiscardCard.BackgroundColor = Colors.White;
         }
     }
 }

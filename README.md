@@ -1,6 +1,6 @@
 # German Whist
 
-German Whist is a standalone .NET MAUI Windows application for playing German Whist against a computer opponent. The interface presents the AI at the top, the trick table and AI discard area in the middle, and the human hand at the bottom.
+German Whist is a standalone .NET MAUI Windows application for playing German Whist against a computer opponent. The interface presents the AI at the top, the shared discard tray in the middle, and the human hand at the bottom.
 
 The app includes:
 
@@ -56,7 +56,7 @@ The application uses a XAML/C# .NET MAUI project.
 - `MauiProgram.cs` creates the MAUI application host and registers fonts.
 - `App.xaml`/`App.xaml.cs` initialize application resources and create the application window.
 - `AppShell.xaml` provides Shell navigation and hosts `MainPage`.
-- `MainPage.xaml` defines the AI area, central trick/discard area, human hand area, controls, and movable coaching overlay.
+- `MainPage.xaml` defines the AI area, central shared discard tray, human hand area, controls, and movable coaching overlay.
 - `MainPage.xaml.cs` coordinates game state, UI updates, human input, AI turns, coaching, and window-size changes.
 
 The table is built with MAUI `Grid`, `Border`, `HorizontalStackLayout`, `VerticalStackLayout`, `ScrollView`, `Button`, and `Label` controls. The coaching panel is hosted in an `AbsoluteLayout` overlay and uses a `PanGestureRecognizer` so it can be dragged.
@@ -185,15 +185,7 @@ During the first stage of the app's match, tricks are played and stock cards are
 4. The highest trump, or otherwise the highest card of the led suit, wins.
 5. The winner records the trick and leads the next one where applicable.
 
-When you lead and the AI responds:
-
-- Your led card appears in the trick area.
-- The AI response is shown in the dedicated AI discard area.
-
-When the AI leads:
-
-- The AI card is shown in the trick/discard presentation.
-- The human chooses a response from the bottom hand.
+The shared discard tray shows the two cards of the current trick: the first card played by either player is placed on the left and the second card is placed on the right. The human chooses responses from the bottom hand when the AI leads.
 
 ### Responding to a lead
 
