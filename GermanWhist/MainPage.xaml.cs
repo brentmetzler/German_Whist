@@ -180,6 +180,20 @@ public partial class MainPage : ContentPage
         AiInfo.Text = $"{_state.Ai.Count} cards | {_state.AiTricks} tricks";
         HumanInfo.Text = $"{_state.Human.Count} cards | Stock {_state.Stock.Count}";
         ScoreLabel.Text = $"You {_state.HumanTricks} - {_state.AiTricks} AI";
+        DeckCountLabel.Text = Math.Max(0, _state.Stock.Count - 1).ToString();
+
+        if (_state.Stock.Count > 0)
+        {
+            var prize = _state.Stock[0];
+            PrizeCardLabel.Text = prize.ToString();
+            PrizeCardLabel.TextColor = prize.Suit is Suit.Hearts or Suit.Diamonds ? Colors.Red : Colors.Black;
+            PrizeCardLabel.BackgroundColor = Colors.White;
+        }
+        else
+        {
+            PrizeCardLabel.Text = "";
+            PrizeCardLabel.BackgroundColor = Colors.Transparent;
+        }
 
         AiCards.Clear();
         for (var i = 0; i < _state.Ai.Count; i++)

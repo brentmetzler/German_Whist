@@ -1,6 +1,6 @@
 # German Whist
 
-German Whist is a standalone .NET MAUI Windows application for playing German Whist against a computer opponent. The interface presents the AI at the top, the shared discard tray in the middle, and the human hand at the bottom.
+German Whist is a standalone .NET MAUI Windows application for playing German Whist against a computer opponent. The interface presents the AI at the top, the stock deck and face-up prize on the left of the shared trick area in the middle, and the human hand at the bottom.
 
 The app includes:
 
@@ -56,7 +56,7 @@ The application uses a XAML/C# .NET MAUI project.
 - `MauiProgram.cs` creates the MAUI application host and registers fonts.
 - `App.xaml`/`App.xaml.cs` initialize application resources and create the application window.
 - `AppShell.xaml` provides Shell navigation and hosts `MainPage`.
-- `MainPage.xaml` defines the AI area, central shared discard tray, human hand area, controls, and movable coaching overlay.
+- `MainPage.xaml` defines the AI area, stock deck and face-up prize, central shared discard tray, human hand area, controls, and movable coaching overlay.
 - `MainPage.xaml.cs` coordinates game state, UI updates, human input, AI turns, coaching, and window-size changes.
 
 The table is built with MAUI `Grid`, `Border`, `HorizontalStackLayout`, `VerticalStackLayout`, `ScrollView`, `Button`, and `Label` controls. The coaching panel is hosted in an `AbsoluteLayout` overlay and uses a `PanGestureRecognizer` so it can be dragged.
