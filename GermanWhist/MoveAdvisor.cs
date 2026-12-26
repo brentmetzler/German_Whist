@@ -8,6 +8,9 @@ public sealed class MoveAdvisor
         if (legal.Count == 0)
             return Array.Empty<MoveAdvice>();
 
+        if (!state.DrawPhase)
+            return RankPhaseTwo(state, legal);
+
         var ledSuit = state.Trick.Count > 0 ? state.Trick[0].Card.Suit : (Suit?)null;
         var advice = legal.Select(card => AdviceForCard(state, card, ledSuit)).ToList();
 
@@ -26,6 +29,58 @@ public sealed class MoveAdvisor
                 .ThenBy(a => a.Card.Rank)
                 .ToList();
         }
+
+        return advice
+            .OrderByDescending(a => a.Quality)
+            .ThenBy(a => IsPreserveCard(state, a.Card) ? 1 : 0)
+            .ThenBy(a => a.Card.Rank)
+            .ToList();
+    }
+
+    private static IReadOnlyList<MoveAdvice> RankPhaseTwo(GameState state, IReadOnlyList<Card> legal)
+    {
+        var ledSuit = state.Trick.Count > 0 ? state.Trick[0].Card.Suit : (Suit?)null;
+        var tricksStillNeeded = Math.Max(0, 7 - state.HumanTricks);
+        var advice = legal.Select(card =>
+        {
+            var canWin = ledSuit is not null && CanWin(state, card);
+            if (ledSuit is null)
+            {
+                if (IsPreserveCard(state, card))
+                    return new MoveAdvice(card, MoveQuality.Neutral,
+                        $"{card} is a strong lead or may be useful for control; consider whether drawing out an opponent card is worthwhile.");
+
+                return new MoveAdvice(card, MoveQuality.Good,
+                    $"{card} is a low-cost lead that may help force out higher cards or lose a safe trick.");
+            }
+
+            if (canWin)
+            {
+                if (tricksStillNeeded > 0)
+                {
+                    var lowerWinningCard = legal
+                        .Where(candidate => CanWin(state, candidate))
+                        .OrderBy(candidate => candidate.Rank)
+                        .First();
+                    if (card.Suit == lowerWinningCard.Suit && card.Rank == lowerWinningCard.Rank)
+                        return new MoveAdvice(card, MoveQuality.Good,
+                            $"{card} is the lowest card that can win while securing one of the {tricksStillNeeded} remaining tricks you need.");
+
+                    return new MoveAdvice(card, MoveQuality.Neutral,
+                        $"{card} can win, but a lower winner may secure the trick while preserving this card for later.");
+                }
+
+                return new MoveAdvice(card, MoveQuality.Neutral,
+                    $"{card} can win, but consider control and whether preserving it for a needed future trick is better.");
+            }
+
+            if (IsPreserveCard(state, card))
+                return new MoveAdvice(card, MoveQuality.Neutral,
+                    $"{card} is strong enough to preserve unless giving up this trick gives you better control or a forcing opportunity.");
+
+            return new MoveAdvice(card, MoveQuality.Good,
+                $"{card} is a low-value sacrifice and may be useful for losing a trick deliberately or forcing out higher cards.");
+        }).ToList();
 
         return advice
             .OrderByDescending(a => a.Quality)

@@ -238,6 +238,12 @@ Drag the top/blank area of the card by touching or holding it and moving; the co
 
 Know how many tricks you and the AI have won. During the stock phase, a trick can be especially valuable because of the cards the winner and loser receive.
 
+### Phase 2: play out the hand
+
+Phase 2 is about reaching at least 7 of 13 tricks. Count reliable winners, consider who controls the lead, and decide whether forcing an opponent's high card or deliberately losing a trick creates a better opportunity later. Low trumps can be especially valuable because trump wins tricks that might otherwise require a much higher card.
+
+The move advisor uses Phase 2-specific guidance: secure necessary tricks with the lowest usable winner, preserve valuable cards for control or future tricks, and consider low cards for deliberate sacrifices or forcing opportunities.
+
 ### Preserve useful trump
 
 High trump is powerful but can be vulnerable to later trumping or lost opportunities. Consider whether winning now is worth it.

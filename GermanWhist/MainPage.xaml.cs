@@ -92,8 +92,20 @@ public partial class MainPage : ContentPage
             ? "That was the best move in this scenario."
             : $"The best move was {bestText}";
 
-        CoachTitle.Text = title;
-        CoachText.Text = $"You played {card}. {result}";
+        if (_state.DrawPhase)
+        {
+            CoachTitle.Text = title;
+            CoachText.Text = $"You played {card}. {result}";
+        }
+        else
+        {
+            var needed = Math.Max(0, 7 - _state.HumanTricks);
+            CoachTitle.Text = $"Phase 2 · {title}";
+            CoachText.Text =
+                $"You played {card}. {result} " +
+                $"Phase 2 is about reaching 7 tricks; you need {needed} more. " +
+                "Consider reliable winners, control of the lead, forcing higher cards, and preserving valuable trumps.";
+        }
         Overlay.IsVisible = true;
         CoachPanel.IsVisible = true;
         SetCoachPosition();
