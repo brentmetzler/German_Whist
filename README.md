@@ -175,7 +175,7 @@ At deal time:
 
 ### Stock/draw stage
 
-During the first stage of the app's match, tricks are played and stock cards are dealt after each trick. The trick winner and loser receive stock cards according to the engine. This stage teaches the changing-card and counting aspects of the game.
+During the first stage of the app's match, tricks are played and stock cards are dealt after each trick. The trick winner receives the face-up stock card; the loser receives the next stock card face down. Phase 1 tricks are not counted toward the match score.
 
 ### Playing a trick
 

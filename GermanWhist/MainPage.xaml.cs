@@ -32,7 +32,7 @@ public partial class MainPage : ContentPage
 
     private async void OnHint(object? sender, EventArgs e)
     {
-        var advice = _advisor.RankMoves(_state, _state.Human).OrderByDescending(a => a.Quality).FirstOrDefault();
+        var advice = _advisor.RankMoves(_state, _state.Human).FirstOrDefault();
         if (advice is null)
         {
             await DisplayAlertAsync("Hint", "There is no legal card to suggest.", "OK");
@@ -176,10 +176,14 @@ public partial class MainPage : ContentPage
 
     private void UpdateUi()
     {
-        TrumpLabel.Text = _state.Trump is null ? "Trump" : $"Trump {_state.Trump}";
-        AiInfo.Text = $"{_state.Ai.Count} cards | {_state.AiTricks} tricks";
-        HumanInfo.Text = $"{_state.Human.Count} cards | Stock {_state.Stock.Count}";
-        ScoreLabel.Text = $"You {_state.HumanTricks} - {_state.AiTricks} AI";
+        TrumpSuitLabel.Text = _state.Trump?.Symbol ?? "";
+        AiTableInfo.Text = _state.DrawPhase
+            ? $"AI {_state.Ai.Count} cards"
+            : $"AI {_state.Ai.Count} cards | {_state.AiTricks} tricks";
+        HumanTableInfo.Text = _state.DrawPhase
+            ? $"You {_state.Human.Count} cards"
+            : $"You {_state.Human.Count} cards | {_state.HumanTricks} tricks";
+        TablePhaseInfo.Text = _state.DrawPhase ? "Phase 1" : "Phase 2";
         DeckCountLabel.Text = Math.Max(0, _state.Stock.Count - 1).ToString();
 
         if (_state.Stock.Count > 0)

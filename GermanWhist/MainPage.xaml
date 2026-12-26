@@ -6,9 +6,7 @@
                 <Grid ColumnDefinitions="*,Auto,*">
                     <VerticalStackLayout Grid.Column="0">
                         <Label Text="AI" TextColor="White" FontAttributes="Bold" FontSize="18"/>
-                        <Label x:Name="AiInfo" Text="AI hand" TextColor="#D9E8DF"/>
                     </VerticalStackLayout>
-                    <Label Grid.Column="1" x:Name="TrumpLabel" Text="Trump" TextColor="#F4D35E" FontAttributes="Bold" FontSize="20"/>
                     <HorizontalStackLayout Grid.Column="2" HorizontalOptions="End" Spacing="8">
                         <Button Text="Hint" Clicked="OnHint"/>
                         <Button Text="New game" Clicked="OnNewGame"/>
@@ -18,8 +16,13 @@
 
             <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" BackgroundColor="#18563F" Padding="16">
                 <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" TextColor="White" FontSize="18"/>
+                <HorizontalStackLayout Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Start" Margin="0,28,0,0" Spacing="14">
+                    <Label x:Name="AiTableInfo" Text="AI 13 cards" TextColor="#D9E8DF"/>
+                    <Label x:Name="TablePhaseInfo" Text="Phase 1" TextColor="#F4D35E"/>
+                    <Label x:Name="HumanTableInfo" Text="You 13 cards" TextColor="#D9E8DF"/>
+                </HorizontalStackLayout>
                 <HorizontalStackLayout Grid.Row="1" x:Name="AiCards" HorizontalOptions="Center" VerticalOptions="Start" Spacing="-18"/>
-                <Grid Grid.Row="1" ColumnDefinitions="180,*" ColumnSpacing="24" VerticalOptions="Center" HorizontalOptions="Center">
+                <Grid Grid.Row="1" ColumnDefinitions="180,60,*" ColumnSpacing="20" VerticalOptions="Center" HorizontalOptions="Center">
                     <VerticalStackLayout Grid.Column="0" Spacing="8" HorizontalOptions="Center">
                         <Label Text="Deck" TextColor="#D9E8DF" HorizontalTextAlignment="Center"/>
                         <Border Stroke="#A7B9B0" StrokeShape="RoundRectangle 8" BackgroundColor="#173D31"
@@ -32,7 +35,9 @@
                                WidthRequest="76" HeightRequest="108" FontSize="24"
                                HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
                     </VerticalStackLayout>
-                    <Border Grid.Column="1" x:Name="DiscardTray" Stroke="#D9C27A" StrokeShape="RoundRectangle 12"
+                    <Label Grid.Column="1" x:Name="TrumpSuitLabel" Text="" TextColor="#F4D35E" FontSize="32"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                    <Border Grid.Column="2" x:Name="DiscardTray" Stroke="#D9C27A" StrokeShape="RoundRectangle 12"
                             BackgroundColor="#23684F" WidthRequest="300" HeightRequest="190"
                             HorizontalOptions="Center" VerticalOptions="Center">
                         <Grid x:Name="TrickCards" ColumnDefinitions="*,*" ColumnSpacing="12" Padding="12"/>
@@ -44,8 +49,8 @@
                 <VerticalStackLayout Spacing="8">
                     <Grid ColumnDefinitions="*,Auto,*">
                         <Label Text="You" TextColor="White" FontAttributes="Bold" FontSize="18"/>
-                        <Label Grid.Column="1" x:Name="ScoreLabel" Text="You 0 - 0 AI" TextColor="#F4D35E"/>
-                        <Label Grid.Column="2" x:Name="HumanInfo" HorizontalTextAlignment="End" TextColor="#D9E8DF"/>
+                        <Label Grid.Column="1" Text=" " TextColor="#F4D35E"/>
+                        <Label Grid.Column="2" Text=" " HorizontalTextAlignment="End" TextColor="#D9E8DF"/>
                     </Grid>
                     <ScrollView Orientation="Horizontal">
                         <HorizontalStackLayout x:Name="HumanCards" HorizontalOptions="Center" Spacing="-8"/>

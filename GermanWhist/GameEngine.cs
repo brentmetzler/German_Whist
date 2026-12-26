@@ -53,12 +53,14 @@ public sealed class GameEngine
             .First();
         humanWon = winner.ByHuman;
 
-        if (humanWon)
-            state.HumanTricks++;
-        else
-            state.AiTricks++;
-
         var shouldDraw = state.TricksPlayed < 13;
+        if (!shouldDraw)
+        {
+            if (humanWon)
+                state.HumanTricks++;
+            else
+                state.AiTricks++;
+        }
         state.TricksPlayed++;
         state.HumanToLead = humanWon;
 
