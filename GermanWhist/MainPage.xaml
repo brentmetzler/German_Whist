@@ -1,0 +1,67 @@
+<ContentPage x:Class="GermanWhist.MainPage"
+             BackgroundColor="#12352A">
+    <Grid>
+        <Grid x:Name="TableGrid" RowDefinitions="Auto,*,Auto" Padding="18" RowSpacing="10">
+            <Border Grid.Row="0" BackgroundColor="#173D31" Stroke="#C9A44A" Padding="12">
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <VerticalStackLayout Grid.Column="0">
+                        <Label Text="AI" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                        <Label x:Name="AiInfo" Text="AI hand" TextColor="#D9E8DF"/>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" x:Name="TrumpLabel" Text="Trump" TextColor="#F4D35E" FontAttributes="Bold" FontSize="20"/>
+                    <HorizontalStackLayout Grid.Column="2" HorizontalOptions="End" Spacing="8">
+                        <Button Text="Hint" Clicked="OnHint"/>
+                        <Button Text="New game" Clicked="OnNewGame"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" BackgroundColor="#18563F" Padding="16">
+                <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" TextColor="White" FontSize="18"/>
+                <HorizontalStackLayout Grid.Row="1" x:Name="AiCards" HorizontalOptions="Center" VerticalOptions="Start" Spacing="-18"/>
+                <Grid Grid.Row="1" ColumnDefinitions="*,300,180,*" VerticalOptions="Center">
+                    <Border Grid.Column="1" x:Name="TrickArea" Stroke="#D9C27A" StrokeShape="RoundRectangle 12"
+                            BackgroundColor="#23684F" WidthRequest="300" HeightRequest="190"
+                            HorizontalOptions="Center" VerticalOptions="Center">
+                        <Grid x:Name="TrickCards" Padding="12"/>
+                    </Border>
+                    <Border Grid.Column="2" x:Name="DiscardArea" Stroke="#A7B9B0" StrokeShape="RoundRectangle 12"
+                            BackgroundColor="#134936" WidthRequest="120" HeightRequest="150"
+                            Margin="18,0,0,0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                            <Label Text="AI discard" TextColor="#D9E8DF" HorizontalTextAlignment="Center"/>
+                            <Label x:Name="DiscardCard" Text="" TextColor="Black" BackgroundColor="Transparent"
+                                   WidthRequest="76" HeightRequest="108" FontSize="24"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" BackgroundColor="#173D31" Stroke="#C9A44A" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto,*">
+                        <Label Text="You" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                        <Label Grid.Column="1" x:Name="ScoreLabel" Text="You 0 - 0 AI" TextColor="#F4D35E"/>
+                        <Label Grid.Column="2" x:Name="HumanInfo" HorizontalTextAlignment="End" TextColor="#D9E8DF"/>
+                    </Grid>
+                    <ScrollView Orientation="Horizontal">
+                        <HorizontalStackLayout x:Name="HumanCards" HorizontalOptions="Center" Spacing="-8"/>
+                    </ScrollView>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <AbsoluteLayout x:Name="Overlay" IsVisible="False">
+            <Border x:Name="CoachPanel" Stroke="#F4D35E" StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12" BackgroundColor="#F8F3E7" Padding="14"
+                    WidthRequest="340" HeightRequest="190" IsVisible="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label x:Name="CoachTitle" Text="Move review" FontAttributes="Bold" FontSize="18" TextColor="#173D31"/>
+                    <Label x:Name="CoachText" Text="" TextColor="#24332D" LineBreakMode="WordWrap"/>
+                    <Button Text="Continue" Clicked="OnCoachContinue" HorizontalOptions="End" WidthRequest="110"/>
+                </VerticalStackLayout>
+            </Border>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>
