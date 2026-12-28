@@ -94,17 +94,51 @@ public partial class MainPage : ContentPage
 
         if (_state.DrawPhase)
         {
-            CoachTitle.Text = title;
-            CoachText.Text = $"You played {card}. {result}";
+            var prize = _state.Stock.Count > 0 ? _state.Stock[0] : null;
+            var humanLed = _state.Trick.Count > 1 && _state.Trick[0].ByHuman;
+            if (humanLed && prize is not null)
+            {
+                var response = _state.Trick[1].Card;
+                var securingAce = advice.FirstOrDefault(a =>
+                    a.Card.Suit == prize.Suit && a.Card.Rank == 14);
+                var aceAvailable = securingAce is not null;
+                var trumpRisk = _state.Trump is not null && _state.Trump.Suit != prize.Suit;
+                var prizeContext = $"Face-up prize: {prize}.";
+                var leadContext = $"You led {card}; AI responded {response}.";
+                var aceContext = aceAvailable
+                    ? $" You also held {securingAce!.Card}."
+                    : "";
+                var tradeContext = aceAvailable
+                    ? $" Leading {securingAce!.Card} could secure the prize unless an opponent could trump."
+                    : "";
+                var trumpContext = trumpRisk
+                    ? $" {_state.Trump?.Symbol} is trump, so an opponent void in the led suit could still beat it."
+                    : "";
+
+                CoachTitle.Text = $"Phase 1 · {title}";
+                CoachText.Text =
+                    $"{prizeContext} {leadContext}{aceContext}{tradeContext}{trumpContext} " +
+                    $"The recommended {(chosenIsBest ? "move" : "alternative")} was {bestText}. " +
+                    "Conserve, compete, or secure are all possible strategies depending on the prize and the card cost.";
+            }
+            else
+            {
+                CoachTitle.Text = title;
+                CoachText.Text = $"You played {card}. {result}";
+            }
         }
         else
         {
-            var needed = Math.Max(0, 7 - _state.HumanTricks);
+            var projectedWin = DoesHumanWinCurrentTrick();
+            var needed = Math.Max(0, 7 - (_state.HumanTricks + (projectedWin ? 1 : 0)));
             CoachTitle.Text = $"Phase 2 · {title}";
+            var recommendation = chosenIsBest
+                ? "This was the strongest recommended move."
+                : $"Consider {best?.Card}, based on {Shorten(best?.Reason)}";
             CoachText.Text =
-                $"You played {card}. {result} " +
-                $"Phase 2 is about reaching 7 tricks; you need {needed} more. " +
-                "Consider reliable winners, control of the lead, forcing higher cards, and preserving valuable trumps.";
+                $"You played {card}. {recommendation} " +
+                $"This trick {(projectedWin ? "is" : "is not")} projected to count for you. " +
+                $"Phase 2 target: {needed} more win{(needed == 1 ? "" : "s")} needed.";
         }
         Overlay.IsVisible = true;
         CoachPanel.IsVisible = true;
@@ -112,6 +146,29 @@ public partial class MainPage : ContentPage
 
         _coachCompletion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         await _coachCompletion.Task;
+    }
+
+    private bool DoesHumanWinCurrentTrick()
+    {
+        if (_state.Trick.Count < 2)
+            return false;
+
+        var ledSuit = _state.Trick[0].Card.Suit;
+        var trumpSuit = _state.Trump?.Suit;
+        var winner = _state.Trick
+            .OrderByDescending(play => play.Card.Suit == trumpSuit ? 1 : play.Card.Suit == ledSuit ? 0 : -1)
+            .ThenByDescending(play => play.Card.Suit == trumpSuit || play.Card.Suit == ledSuit ? play.Card.Rank : -1)
+            .First();
+        return winner.ByHuman;
+    }
+
+    private static string Shorten(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return "the current situation.";
+
+        const int maxLength = 120;
+        return text.Length <= maxLength ? text : $"{text[..maxLength].TrimEnd()}...";
     }
 
     private void OnCoachContinue(object? sender, EventArgs e)

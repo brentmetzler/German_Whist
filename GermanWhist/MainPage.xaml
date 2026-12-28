@@ -62,12 +62,14 @@
         <AbsoluteLayout x:Name="Overlay" IsVisible="False">
             <Border x:Name="CoachPanel" Stroke="#F4D35E" StrokeThickness="2"
                     StrokeShape="RoundRectangle 12" BackgroundColor="#F8F3E7" Padding="14"
-                    WidthRequest="340" HeightRequest="190" IsVisible="False">
-                <VerticalStackLayout Spacing="8">
-                    <Label x:Name="CoachTitle" Text="Move review" FontAttributes="Bold" FontSize="18" TextColor="#173D31"/>
-                    <Label x:Name="CoachText" Text="" TextColor="#24332D" LineBreakMode="WordWrap"/>
+                    WidthRequest="380" HeightRequest="280" IsVisible="False">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+                    <Label Grid.Row="0" x:Name="CoachTitle" Text="Move review" FontAttributes="Bold" FontSize="18" TextColor="#173D31"/>
+                    <ScrollView Grid.Row="1" HeightRequest="170">
+                        <Label x:Name="CoachText" Text="" TextColor="#24332D" LineBreakMode="WordWrap"/>
+                    </ScrollView>
                     <Button Text="Continue" Clicked="OnCoachContinue" HorizontalOptions="End" WidthRequest="110"/>
-                </VerticalStackLayout>
+                </Grid>
             </Border>
         </AbsoluteLayout>
     </Grid>
